@@ -8,12 +8,38 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    let fakeApi = FakeApi()
+    
+    func loadDataWithCompletion() {
+        let status = fakeApi.loadDataWithStatus(
+            completion: { result, error in
+                print(result)
+            }
+        )
+        
+        if status != FakeApi.operationalSessionStatus {
+            // Cancel the loading and data fetching
+        }
+    }
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Button {
+                loadDataWithCompletion()
+            } label: {
+                Text("Execute Original function")
+            }
+            Button {
+                fakeApi.testLoadData()
+            } label: {
+                Text("Execute Fake publisher")
+            }
+            Button {
+                fakeApi.testNestedLoadData()
+            } label: {
+                Text("Execute Fake Safe publisher")
+            }
         }
         .padding()
     }
